@@ -1,20 +1,20 @@
 diff --git a/source/zombie/iso/IsoGridSquare.java b/source/zombie/iso/IsoGridSquare.java
-index ff92b66..b626f39 100644
+index 257e5ae..7e10359 100644
 --- a/source/zombie/iso/IsoGridSquare.java
 +++ b/source/zombie/iso/IsoGridSquare.java
-@@ -6305,6 +6305,10 @@ public final class IsoGridSquare {
-                 if (!ServerOptions.instance.safehouseAllowFire.getValue()) {
-                     return;
+@@ -6277,6 +6277,10 @@ public final class IsoGridSquare {
                  }
-+
-+                if (GameServer.server && this.getBuilding() != null && SafeHouse.isSafeHouse(this, null, false) == null) {
-+                    return;
-+                }
              }
  
++            if (GameServer.server && this.getBuilding() != null && SafeHouse.isSafeHouse(this, null, false) == null) {
++                return;
++            }
++
              for (int i = 0; i < this.specialObjects.size(); i++) {
+                 IsoObject obj = (IsoObject)this.specialObjects.get(i);
+                 if (obj instanceof IsoThumpable && obj.haveSheetRope()) {
 diff --git a/source/zombie/iso/objects/IsoFire.java b/source/zombie/iso/objects/IsoFire.java
-index 54dea65..0a00a0b 100644
+index 17b5133..6503740 100644
 --- a/source/zombie/iso/objects/IsoFire.java
 +++ b/source/zombie/iso/objects/IsoFire.java
 @@ -279,8 +279,8 @@ public class IsoFire extends IsoObject {
@@ -27,4 +27,3 @@ index 54dea65..0a00a0b 100644
 +                    || (SafeHouse.getSafeHouse(gridSquare) != null && ServerOptions.instance.safehouseAllowFire.getValue());
          }
      }
- 
